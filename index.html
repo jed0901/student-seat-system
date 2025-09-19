@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>학생 자리 뽑기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Simple animation for capsule grid loading */
+      @keyframes pop-in {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .capsule-pop-in {
+        animation: pop-in 0.3s ease-out forwards;
+      }
+      /* Animation for revealing the number */
+      @keyframes reveal {
+        0% { transform: scale(0.5) rotate(-180deg); opacity: 0; }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      }
+      .number-reveal {
+        display: inline-block; /* Needed for transform */
+        animation: reveal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        animation-delay: 0.2s; /* Delay to sync with capsule zoom */
+      }
+      /* Custom focus ring for accessibility */
+      *:focus-visible {
+        outline: 3px solid #4f46e5 !important;
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+
+      /* [NEW] Text stroke for readability on colorful backgrounds */
+      .text-stroke {
+        -webkit-text-stroke: 1px rgba(0,0,0,0.3);
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      }
+
+      /* [NEW] Splendid reveal animation for the whole capsule container */
+      @keyframes capsule-reveal-pop {
+        0%   { transform: scale(1); z-index: 10; }
+        40%  { transform: scale(2.5) rotate(-15deg); z-index: 50; }
+        100% { transform: scale(1); z-index: 10; }
+      }
+      .animate-capsule-reveal {
+        /* The container gets this class to pop out */
+        animation: capsule-reveal-pop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      /* [NEW] Pop/burst "confetti" effect */
+      @keyframes confetti-burst {
+        0% {
+          transform: scale(0);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(3.5);
+          opacity: 0;
+        }
+      }
+      .confetti-burst-effect {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: 9999px;
+        background-image: radial-gradient(circle, #fde047, #f97316, #ec4899, #8b5cf6);
+        animation: confetti-burst 0.5s ease-out forwards;
+        z-index: -1; /* Sits behind the capsule content */
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
